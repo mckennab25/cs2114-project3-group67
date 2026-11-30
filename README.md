@@ -149,4 +149,5 @@ For the change feature, Asher asked: "Which file needs to change so that there i
 
 GenAI was also useful for the generation and refinement of a README that fulfils each component listed in the rubric.
 
-[State what each person reviewed or changed afterward. Mckenna and Connor: say whether you used GenAI for your files.]
+### Individual Writeups Deliverable 5
+
