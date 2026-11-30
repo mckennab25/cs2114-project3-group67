@@ -1,0 +1,6 @@
+// Connor write up
+// 1. what changed?
+// we added a timer and connected it to the game ticks to make the game harder, more time in the game sped up the 
+// the game clock. This added a new challenge to the game and gave bonus points out. 
+// We also added a game character "Patrick" who would randomly spawn (20%) of the time in the customer que and 
+// only have a patients of 1.
