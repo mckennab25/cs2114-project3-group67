@@ -1,13 +1,25 @@
 ### Asher Writeup
 
-# What changed from our spec and why?
+# What changed from the spec, and why?
 
 We switched to real-time ticks since 60 turn-based ticks took too long, and the ticks speed up as more orders are served. We also added randomized orders and patience for variety, and brought back Patrick as a distraction.
 
-# What "separation of concerns" means?
+# What does "separation of concerns" mean to you after this project?
 
 At first I thought it just meant splitting code into model, view, and controller. Now I see it as each class only knowing what it needs to, like TerminalView only reading a GameState so it can't change the game.
 
-# Where MVC helped and where it got in the way?
+# Where did keeping the model and view apart pay off?
 
-MVC helped when we merged our separate work, since bugs showed up where classes connected and were easy to fix. It got in the way with timing, since the controller has to redraw the screen after every action.
+It let me write and test TerminalView with a fake GameState before the model was done. It also made merging easier, since bugs showed up where classes connected and were easy to fix.
+
+# What did adding your D4 feature reveal about your design, and what would you draw differently?
+
+Randomized orders only needed a change in KrustyKrabGame, which showed the view and controller were properly separated. If I started over, I would put the game clock in the model so the controller doesn't have to manage timing.
+
+# Where did MVC feel like overhead, and how did you handle it?
+
+Showing one new stat meant editing KrustyKrabGame, GameState, and TerminalView. We handled it by keeping everything in one package and having the controller redraw the screen after each action.
+
+# How did your approach to using GenAI shift across all three projects?
+
+In projects 1 and two, GenAI played a stronger role in the generation of some code, specifically and especially creating test classes. Over time, GenAI shifted towards more of a tool to help test and find bugs, rather than an extra teammate.
