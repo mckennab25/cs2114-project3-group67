@@ -4,3 +4,6 @@
 // the game clock. This added a new challenge to the game and gave bonus points out. 
 // We also added a game character "Patrick" who would randomly spawn (20%) of the time in the customer que and 
 // only have a patients of 1.
+// 2. Seperation of Concerns?
+// The seperation of concerns highlights how splitting up your code can make it easier to decode and make changes to
+// 3.
