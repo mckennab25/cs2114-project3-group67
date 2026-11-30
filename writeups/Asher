@@ -1,0 +1,13 @@
+### Asher Writeup
+
+# What changed from our spec and why?
+
+We switched to real-time ticks since 60 turn-based ticks took too long, and the ticks speed up as more orders are served. We also added randomized orders and patience for variety, and brought back Patrick as a distraction.
+
+# What "separation of concerns" means?
+
+At first I thought it just meant splitting code into model, view, and controller. Now I see it as each class only knowing what it needs to, like TerminalView only reading a GameState so it can't change the game.
+
+# Where MVC helped and where it got in the way?
+
+MVC helped when we merged our separate work, since bugs showed up where classes connected and were easy to fix. It got in the way with timing, since the controller has to redraw the screen after every action.
