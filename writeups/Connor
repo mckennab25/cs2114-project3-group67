@@ -6,4 +6,5 @@
 // only have a patients of 1.
 // 2. Seperation of Concerns?
 // The seperation of concerns highlights how splitting up your code can make it easier to decode and make changes to
-// 3.
+// 3. MVP helped or didnt help?
+// Our MVP gave us our goal and where to go, while also giving us a benchmark to see if we had made progress to our goal
