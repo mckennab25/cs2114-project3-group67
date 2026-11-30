@@ -127,19 +127,19 @@ Yes, with one caveat. No model class mentions `TerminalView` or `GameController`
 
 | File | Who | How (wrote, revised, reviewed, tested, GenAI-assisted) |
 |---|---|---|
-| `LinkedQueue.java` | Connor | [how] |
-| `Customer.java` | Connor | [how] |
-| `Ingredient.java` | Connor | [how] |
-| `ConnorsTest.java` | Connor | [how] |
-| `KrustyKrabGame.java` | Mckenna | Used GenAI to understand the interaction between the View and Observer, used methods from the spec doc, implements GameState |
-| `GameState.java` | Mckenna | Used spec doc method signatures to make this interface to be implemented by KrustyKrabGame |
-| `GameObserver.java` | Mckenna | Used the spec doc to make the update method |
-| `GameEvent.java` | Mckenna | Used the spec doc and some GenAI to propose other events that can happen during the game |
-| [Mckenna's test file] | Mckenna | Test file to make sure I set up GitHub correctly |
-| `TerminalView.java` | Asher | GenAI-assisted (debugging): Claude Sonnet 5.5 helped identify and resolve errors caused by independent development, such as the `getSteps()` return type mismatch and an extra closing brace in an earlier `KrustyKrabGame`. |
-| `TerminalViewTest.java` | Asher | GenAI-assisted (debugging): Claude Sonnet 5.5 helped identify errors that surfaced when running the tests against the real model classes, such as the `LinkedQueue.enqueue` bug. |
-| `GameController.java` | Mckenna, Connor, Asher | GenAI-assisted (debugging): Claude Sonnet 5.5 helped identify and resolve errors found when running the game end to end with scripted input, including the `LinkedQueue.enqueue` bug. |
-| `GameControllerTest.java` | Mckenna, Connor, Asher | GenAI-assisted (debugging): Claude Sonnet 5.5 helped identify test-setup errors from independent development, such as the JUnit 4 versus JUnit 5 mismatch. |
+| `LinkedQueue.java` | Connor, Asher | Connor wrote the queue and later revised it for the D5 customer changes; Asher fixed the `enqueue` bug that set the front to null on the first entry |
+| `Customer.java` | Connor | Wrote the class, then revised it to add Patrick, random patience and randomized orders |
+| `Ingredient.java` | Connor | Wrote the ingredient enum |
+| `ConnorsTest.java` | Connor, Asher | Connor wrote the model tests; Asher migrated them from JUnit 4 to JUnit 5 assertions |
+| `KrustyKrabGame.java` | Mckenna, Connor | Mckenna wrote the main game model (about 75% of the current file); Connor revised it for customer arrivals, Patrick, ingredient randomization and harder ticks. Used GenAI to understand the interaction between the View and Observer, used methods from the spec doc, implements GameState |
+| `GameState.java` | Mckenna | Wrote the read-only state interface |
+| `GameObserver.java` | Mckenna | Wrote the observer interface |
+| `GameEvent.java` | Mckenna | Wrote the game event enum. Used the spec doc and some GenAI to propose other events that can happen during the game |
+| `mckennaTest.java` | Mckenna | Wrote a test file to confirm the GitHub setup |
+| `TerminalView.java` | Asher, Connor | Asher wrote the view and its menu/quit prompt; Connor revised it for Patrick and tick notices. GenAI-assisted (debugging): Claude Sonnet 5.5 helped identify and resolve errors caused by independent development, such as the `getSteps()` return type mismatch and an extra closing brace in an earlier `KrustyKrabGame`. |
+| `TerminalViewTest.java` | Asher | Wrote the view tests, including the `Choose:` prompt check. GenAI-assisted (debugging): Claude Sonnet 5.5 helped identify errors that surfaced when running the tests against the real model classes, such as the `LinkedQueue.enqueue` bug. |
+| `GameController.java` | Mckenna, Connor, Asher | All three helped build the controller: Asher wrote the input handling and menu loop, Connor added real-time ticks, Patrick and rising difficulty, and Mckenna helped connect it to the game model. GenAI-assisted (debugging): Claude Sonnet 5.5 helped identify and resolve errors found when running the game end to end with scripted input, including the `LinkedQueue.enqueue` bug. |
+| `GameControllerTest.java` | Mckenna, Connor, Asher | All three helped with the controller tests: `parseChoice` checks and scripted full games. GenAI-assisted (debugging): Claude Sonnet 5.5 helped identify test-setup errors from independent development, such as the JUnit 4 versus JUnit 5 mismatch. |
 
 ### GenAI Note
 
