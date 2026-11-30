@@ -1,0 +1,13 @@
+### Mckenna Writeup
+
+# What changed from our spec and why?
+
+From our spec doc, we added patience timers in order to speed up the pace of the game as just sixty ticks was taking up too much time. To up the challenge of the game and add variability we also randomized the customers' patience timers so that it has a base of 5 seconds for the player and goes up to 15 seconds to "deliver" the orders. Instead of just one burger recipe, we added randomized orders so that the ingredients would need to be placed in different orders to prevent a monotonous game. Finally, Patrick Star was added as an extra distraction for the player.
+
+# What "separation of concerns" means?
+
+Now, I understand that separation of concerns is vital for games that have multiple different sections so that each part addresses a certain responsibility to reduce complexity and improve organization. For our game that meant dividing it into a model which controls the game rules and logic, a TerminalView class that can't mutate the game state because it only has a GameState reference, and a GameController which reads the input lines and validates. I now understand that it is essential for the organization and testing and sets individual responsibilities for each class and division.
+
+# Where MVC helped and where it got in the way?
+
+MVC helped while we were programming our individual attribution because it allowed us to focus on individual sections and push the work without any merge errors or having to wait for individuals to finish their assigned section. It aided with the parallel devlopment of the group project. Corruption is also prevented as each section has its own responsibility so no customers can be accidentally dequed or the game's internal state be mutated. For testing classes MVC was also beneficial because it allowed a simulated input. However, MVC posed a challenge when simple changes would be made to the code, as a change would require updating KrustyKrabGame, GameState, and TerminalView to display it.
